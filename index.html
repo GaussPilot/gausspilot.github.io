@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GaussPilot: Querying Gaussian Futures for End-to-End Autonomous Driving</title>
-  <meta name="description" content="GaussPilot: Querying Gaussian Futures for End-to-End Autonomous Driving.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="GaussPilot plans by querying observed and forecast Gaussians along every candidate trajectory, and stays robust when the forecast is wrong.">
+  <meta name="theme-color" content="#050607">
+  <meta name="color-scheme" content="dark light">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gausspilot.github.io/">
   <meta property="og:title" content="GaussPilot: Querying Gaussian Futures for End-to-End Autonomous Driving">
+  <meta property="og:description" content="GaussPilot plans by querying observed and forecast Gaussians along every candidate trajectory, and stays robust when the forecast is wrong.">
   <meta property="og:image" content="https://gausspilot.github.io/video/poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -17,32 +19,67 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <!-- Before the first paint: the day or night version (the visitor's choice, otherwise that of the system), and "js",
+       which switches on the scroll and caption animations and is taken back if script.js does not load. -->
+  <script>
+    (function () {
+      var root = document.documentElement, saved = null;
+      try { saved = localStorage.getItem("gp-theme"); } catch (e) {}
+      if (saved !== "light" && saved !== "dark") saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      root.setAttribute("data-theme", saved);
+      root.classList.add("js");
+      setTimeout(function () { if (!window.__gp) root.classList.remove("js"); }, 3000);
+    })();
+  </script>
+  <script src="script.js" defer></script>
+  <script src="system.js" defer></script>
 </head>
 <body>
-  <main>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="wordmark" href="#top" aria-label="GaussPilot, back to top"><span class="accent">Gauss</span>Pilot</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#video">Video</a>
+        <a href="#method">Method</a>
+        <a href="#robustness">Robustness</a>
+        <a href="#results">Results</a>
+        <a href="#bibtex">BibTeX</a>
+        <a class="nav-paper" href="https://arxiv.org/abs/2612.05215">Paper</a>
+      </nav>
+      <button type="button" class="theme-toggle" aria-label="Switch to the day version" hidden>
+        <svg class="ic-sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg class="ic-moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
     <!-- Title and authors -->
     <section class="hero">
+      <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="video/clips/hero.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+        <source src="video/clips/hero.mp4" type="video/mp4">
+      </video>
       <div class="container">
         <h1 class="title">
           <span class="title-mark"><span class="accent">Gauss</span>Pilot</span>
+          <span class="title-bar" aria-hidden="true"></span>
           <span class="title-rest">Querying Gaussian Futures for End-to-End Autonomous Driving</span>
         </h1>
 
-        <!-- Authors. Wrap a name in <a href="..."> to link a homepage. -->
         <ul class="authors">
-          <li>Rui Song<sup>1*&dagger;</sup></li>
+          <li><a href="https://rruisong.github.io/">Rui Song</a><sup>1*&dagger;</sup></li>
           <li>Yuhan Zhou<sup>1*</sup></li>
-          <li>Tianhui Cai<sup>1*</sup></li>
-          <li>Yuxiao Chen<sup>2</sup></li>
-          <li>Maximilian Igl<sup>2</sup></li>
+          <li><a href="https://vickycth.github.io/">Tianhui Cai</a><sup>1*</sup></li>
+          <li><a href="https://research.nvidia.com/person/yuxiao-chen">Yuxiao Chen</a><sup>2</sup></li>
+          <li><a href="https://www.maximilianigl.com/">Maximilian Igl</a><sup>2</sup></li>
           <li>George Wilfert<sup>1</sup></li>
-          <li>Yun Zhang<sup>1</sup></li>
-          <li>Wenhao Ding<sup>2</sup></li>
-          <li>Boris Ivanovic<sup>2&dagger;</sup></li>
-          <li>Marco Pavone<sup>2,3</sup></li>
-          <li>Jiaqi Ma<sup>1</sup></li>
+          <li><a href="https://handsomeyun.github.io/">Yun Zhang</a><sup>1</sup></li>
+          <li><a href="https://wenhao.pub/">Wenhao Ding</a><sup>2</sup></li>
+          <li><a href="https://www.borisivanovic.com/">Boris Ivanovic</a><sup>2&dagger;</sup></li>
+          <li><a href="https://web.stanford.edu/~pavone/">Marco Pavone</a><sup>2,3</sup></li>
+          <li><a href="https://samueli.ucla.edu/people/jiaqi-ma/">Jiaqi Ma</a><sup>1</sup></li>
         </ul>
 
         <ul class="affiliations">
@@ -52,7 +89,8 @@
           </li>
           <li>
             <sup>2</sup>
-            <img class="logo logo-nvidia" src="images/logos/nvidia.svg" alt="NVIDIA" width="492" height="90">
+            <img class="logo logo-nvidia on-night" src="images/logos/nvidia-white.svg" alt="NVIDIA" width="492" height="90">
+            <img class="logo logo-nvidia on-day" src="images/logos/nvidia.svg" alt="NVIDIA" width="492" height="90">
           </li>
           <li>
             <sup>3</sup>
@@ -61,26 +99,510 @@
         </ul>
 
         <p class="author-notes"><sup>*</sup>Equal contribution <span class="sep" aria-hidden="true"></span> <sup>&dagger;</sup>Project lead</p>
+
+        <p class="actions">
+          <a class="btn btn-primary" href="https://arxiv.org/abs/2612.05215">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 1h7l3 3v11H3z M10 1v3h3 M5.5 8h5 M5.5 10.5h5 M5.5 5.5h2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            Paper
+          </a>
+          <a class="btn btn-ghost" href="https://arxiv.org/pdf/2612.05215">PDF</a>
+          <a class="btn btn-ghost" href="#video">
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg>
+            Video
+          </a>
+          <a class="btn btn-ghost" href="#bibtex">BibTeX</a>
+        </p>
       </div>
     </section>
 
     <!-- Video -->
-    <section class="video-band" aria-label="Overview video">
+    <section class="video-band" id="video" aria-label="Overview video">
       <div class="container">
         <div class="video-frame">
-          <!-- To update the video: drop the new file into video/ and change the src below. -->
-          <video controls playsinline preload="metadata" poster="video/poster.jpg">
+          <video id="main-video" controls playsinline preload="metadata" poster="video/poster-open.jpg">
             <source src="video/GaussPilot_video_v21.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
             <a href="video/GaussPilot_video_v21.mp4">Download the video</a> instead.
           </video>
+          <button type="button" class="video-play" data-play="main-video" hidden>
+            <span class="video-play-icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="22" height="22"><path d="M4 1.8v12.4l10.4-6.2z" fill="currentColor"/></svg></span>
+            <span class="video-play-text">Watch the overview</span>
+          </button>
+        </div>
+
+        <ul class="stats" aria-label="Headline results">
+          <li class="stat reveal">
+            <span class="stat-num" data-count="93.9">93.9</span>
+            <span class="stat-name">PDMS</span>
+            <span class="stat-bench">NAVSIM v1</span>
+          </li>
+          <li class="stat reveal">
+            <span class="stat-num" data-count="91.3">91.3</span>
+            <span class="stat-name">EPDMS</span>
+            <span class="stat-bench">NAVSIM v2</span>
+          </li>
+          <li class="stat reveal">
+            <span class="stat-num" data-count="71.9">71.9</span>
+            <span class="stat-name">Driving Score</span>
+            <span class="stat-bench">NavSafe-&infin;</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Abstract -->
+    <section class="section" id="abstract">
+      <div class="container split">
+        <div class="head reveal">
+          <p class="kicker">Abstract</p>
+          <h2>Perfect future prediction is neither realistic nor necessary.</h2>
+        </div>
+        <div class="abstract reveal">
+          <p>
+            A planner that forecasts the scene can anticipate risk, but its forecast will sometimes be wrong.
+            <strong>GaussPilot</strong> forecasts the scene as Gaussians and scores every candidate trajectory by querying the
+            observed and the predicted Gaussians along its path, without reconstructing the future scene. It reaches
+            state-of-the-art results on NAVSIM v1, NAVSIM v2 and NavSafe-&infin;, and stays robust as forecast errors grow.
+          </p>
+          <details class="more">
+            <summary>Full abstract</summary>
+            <p>
+            Recent work has explored accurate future prediction to improve end-to-end autonomous driving by anticipating scene
+            evolution and potential risks. However, perfect future prediction is neither realistic nor necessary for effective
+            planning. Instead, an effective planner should remain robust to inevitable prediction errors. To address this
+            challenge, we propose <strong>GaussPilot</strong>, a Gaussian-based planning framework that leverages imperfect
+            future predictions through three key components: (i) a <strong>Gaussian Scene Forecaster</strong> predicts future
+            spatial attributes and latent features, providing structured future information without requiring explicit scene
+            reconstruction; (ii) a <strong>Predictive Trajectory Generator</strong> generates candidate trajectories by
+            leveraging both observed and predicted Gaussian representations, enabling planning to anticipate future scene
+            evolution; and (iii) a <strong>Latent Simulator Proxy</strong> evaluates these trajectories through spatiotemporal
+            Gaussian attention, learns planning utility from simulator supervision, and guides trajectory generation through
+            differentiable optimization. By querying Gaussian features, GaussPilot enables future-aware planning without
+            requiring accurate future scene reconstruction. Our experiments show that GaussPilot achieves state-of-the-art
+            performance on both open-loop (NAVSIM v1 and v2) and closed-loop (NavSafe-&infin;) benchmarks, while demonstrating
+            robust planning under increasingly severe future prediction errors.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Method: Fig. 2 of the paper as an animated diagram, drawn by system.js on the outputs of one navtest scene -->
+    <section class="section" id="method">
+      <div class="container container-wide">
+        <div class="head head-wide reveal">
+          <p class="kicker">Method</p>
+          <h2>One Gaussian forecast, shared by every candidate.</h2>
+        </div>
+
+        <div class="sys reveal" id="system" data-scene="data/scenes/queue">
+          <div class="sys-bar">
+            <button type="button" class="sys-play" aria-pressed="false" aria-label="Play the animation">
+              <svg class="ic-play" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 1.8v12.4l10.4-6.2z" fill="currentColor"/></svg>
+              <svg class="ic-pause" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 2h3.2v12H3.5zM9.3 2h3.2v12H9.3z" fill="currentColor"/></svg>
+            </button>
+            <ol class="sys-steps">
+              <li><button type="button" class="sys-step"><span>01</span>Observe</button>
+                <p>A frozen encoder turns cameras and LiDAR into Gaussian tokens.</p></li>
+              <li><button type="button" class="sys-step"><span>02</span>Forecast</button>
+                <p>GSF predicts the Gaussians of the next 4 s.</p></li>
+              <li><button type="button" class="sys-step"><span>03</span>Propose</button>
+                <p>PTG proposes 64 candidate trajectories.</p></li>
+              <li><button type="button" class="sys-step"><span>04</span>Score</button>
+                <p>LSP scores each candidate by querying the Gaussians along its path.</p></li>
+              <li><button type="button" class="sys-step"><span>05</span>Select</button>
+                <p>The highest-scoring candidate becomes the plan.</p></li>
+            </ol>
+            <button type="button" class="sys-train" aria-pressed="false"><i aria-hidden="true"></i>Training signals</button>
+          </div>
+
+          <div class="sys-scroll">
+            <div class="sys-stage" role="img" aria-label="System diagram of GaussPilot. Observations pass through a frozen Gaussian encoder. The Gaussian Scene Forecaster predicts future Gaussians. Observed and predicted Gaussians form a shared scene memory. The Predictive Trajectory Generator proposes 64 candidates from it, the Latent Simulator Proxy scores them with waypoint queries on the memory, and the candidate with the highest score is selected.">
+              <div class="sys-block" data-block="obs" style="--x:0;--y:0;--w:216;--h:232"><h3>Observations <small>cameras + LiDAR</small></h3></div>
+              <div class="sys-block" data-block="enc" style="--x:234;--y:0;--w:86;--h:232"><p class="sys-enc">Frozen Gaussian encoder</p></div>
+              <div class="sys-block" data-block="gsf" style="--x:338;--y:0;--w:440;--h:232">
+                <h3><b>GSF</b> Gaussian Scene Forecaster</h3>
+                <span class="sys-l" style="--x:14;--y:71">History tokens</span>
+                <span class="sys-l" style="--x:14;--y:111">Track queries</span>
+                <span class="sys-l" style="--x:14;--y:151">Ego tokens</span>
+                <span class="sys-box" style="--x:212;--y:58;--w:114;--h:120">Spatiotemporal Transformer<small>&times; L</small></span>
+                <span class="sys-l sys-fut" style="--x:340;--y:80;--w:96">Future Gaussians</span>
+                <span class="sys-l sys-train-only sys-blue" style="--x:14;--y:193">Teacher tokens</span>
+                <span class="sys-l sys-train-only sys-blue" style="--x:212;--y:183">latent distillation</span>
+              </div>
+              <div class="sys-block" data-block="mem" style="--x:796;--y:0;--w:404;--h:232">
+                <h3>Shared scene memory</h3>
+                <span class="sys-l sys-key" style="--x:288;--y:196"><i class="sys-obs-bg"></i>4 observed<br><i class="sys-fut-bg"></i>8 predicted</span>
+              </div>
+              <div class="sys-block" data-block="ptg" style="--x:0;--y:276;--w:232;--h:306">
+                <h3><b>PTG</b> Predictive Trajectory Generator</h3>
+                <span class="sys-l" style="--x:14;--y:275;--w:204">64 candidates</span>
+              </div>
+              <div class="sys-block" data-block="lsp" style="--x:250;--y:276;--w:706;--h:306">
+                <h3><b>LSP</b> Latent Simulator Proxy</h3>
+                <span class="sys-l" style="--x:12;--y:42;--w:64">Waypoint queries</span>
+                <span class="sys-l" style="--x:88;--y:50">Gaussian querying along the trajectory</span>
+                <span class="sys-l" style="--x:514;--y:50">Predicted scores</span>
+              </div>
+              <div class="sys-block" data-block="sel" style="--x:974;--y:276;--w:226;--h:306">
+                <h3>Selected trajectory</h3>
+                <span class="sys-l" style="--x:11;--y:279">Simulator PDMS <b class="sys-sim">&ndash;</b></span>
+              </div>
+              <span class="sys-l sys-wire sys-train-only sys-guide" style="--x:250;--y:597">Prediction-guided training</span>
+              <canvas class="sys-canvas" aria-hidden="true"></canvas>
+            </div>
+          </div>
+
+          <p class="sys-caption" aria-live="polite"><b class="sys-caption-num">01 Observe</b><span class="sys-caption-text">A frozen encoder turns cameras and LiDAR into Gaussian tokens.</span></p>
+        </div>
+
+        <noscript>
+          <ol class="flow" aria-label="Pipeline">
+            <li><span class="node">Cameras + LiDAR<small>4 frames &middot; 1.5 s</small></span></li>
+            <li><span class="node">Gaussian encoder<small>frozen</small></span></li>
+            <li><span class="node node-key">GSF<small>8 future frames &middot; 4 s</small></span></li>
+            <li><span class="node">Shared scene memory<small>observed + predicted</small></span></li>
+            <li><span class="node node-key">PTG<small>64 candidates</small></span></li>
+            <li><span class="node node-key">LSP<small>64 scores</small></span></li>
+            <li><span class="node node-out">Selected trajectory</span></li>
+          </ol>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- Robustness: Fig. 3 of the paper; the interactive chart is drawn by script.js from the JSON below -->
+    <section class="section" id="robustness">
+      <div class="container">
+        <div class="head head-wide reveal">
+          <p class="kicker">Robustness</p>
+          <h2>Corrupt the future. Watch the score.</h2>
+          <p class="lead">Errors are injected into the future Gaussians, and four scorers rank the same candidates. PDMS on navtest, mean &plusmn; std over three seeds.</p>
+        </div>
+
+        <div class="rb reveal" id="robust" hidden>
+          <div class="rb-types" role="tablist" aria-label="Error type"></div>
+          <div class="rb-grid">
+            <figure class="rb-fig">
+              <div class="rb-bar">
+                <div class="rb-levels" role="group" aria-label="Severity"></div>
+                <div class="rb-view" role="group" aria-label="Show">
+                  <button type="button" data-view="abs" aria-pressed="true">PDMS</button>
+                  <button type="button" data-view="delta" aria-pressed="false">Change from clean</button>
+                </div>
+              </div>
+              <svg class="rb-chart" role="img" aria-label="PDMS of the four scorers at each severity"></svg>
+            </figure>
+            <div class="rb-side">
+              <svg class="rb-schema" viewBox="0 0 260 92" role="img" aria-label="Schematic of the error"></svg>
+              <p class="rb-what">&nbsp;</p>
+              <ol class="rb-read" aria-live="polite"></ol>
+            </div>
+          </div>
+        </div>
+<!--@@ROBUST_DATA@@-->
+<script type="application/json" id="robust-data">{"scorers":[{"key":"full","name":"GaussPilot: future + history Gaussians"},{"key":"bev-hist","name":"Future BEV + history Gaussians"},{"key":"gauss-only","name":"Only future Gaussians"},{"key":"bev-only","name":"Only future BEV"}],"types":[{"name":"Localization error","sub":"agents shifted","ticks":["Clean","0.5 m","1 m","2 m"],"mean":[[95.75,95.72,95.68,95.46],[93.25,93.23,93.21,92.68],[95.03,95.02,94.96,94.31],[92.65,92.52,91.87,90.59]],"std":[[0,0.01,0.01,0.04],[0,0.02,0.09,0.07],[0,0.04,0.02,0.07],[0,0.04,0.08,0.12]],"what":["The road users in the area swept by the candidates are shifted by 0.5 m.","The road users in the area swept by the candidates are shifted by 1 m.","The road users in the area swept by the candidates are shifted by 2 m."]},{"name":"Representation error","sub":"feature noise","ticks":["Clean","0.25 σ","0.5 σ","1 σ"],"mean":[[95.75,95.75,95.75,95.73],[93.25,93.2,93.19,92.98],[95.03,95.0,94.97,94.87],[92.65,92.6,92.61,92.61]],"std":[[0,0.04,0.01,0.01],[0,0.04,0.02,0.06],[0,0.02,0.02,0.04],[0,0.05,0.04,0.1]],"what":["Feature noise with 0.25 times the channel standard deviation is added to the road users in the area swept by the candidates.","Feature noise with 0.5 times the channel standard deviation is added to the road users in the area swept by the candidates.","Feature noise with 1 times the channel standard deviation is added to the road users in the area swept by the candidates."]},{"name":"Missed detections","sub":"agents removed","ticks":["Clean","25%","50%","75%"],"mean":[[95.75,95.56,95.37,95.24],[93.25,92.88,92.47,92.13],[95.03,94.74,94.43,93.92],[92.65,91.11,89.51,87.78]],"std":[[0,0.04,0.01,0.03],[0,0.01,0.05,0.06],[0,0.12,0.04,0.03],[0,0.03,0.06,0.11]],"what":["25% of the road users in the area swept by the candidates are replaced with a nearby background slot.","50% of the road users in the area swept by the candidates are replaced with a nearby background slot.","75% of the road users in the area swept by the candidates are replaced with a nearby background slot."]},{"name":"False positives","sub":"phantom vehicles","ticks":["Clean","1","2","3"],"mean":[[95.75,95.35,95.05,94.82],[93.25,91.84,90.0,88.32],[95.03,93.49,91.7,89.6],[92.65,91.1,89.75,88.68]],"std":[[0,0.1,0.1,0.09],[0,0.16,0.04,0.07],[0,0.06,0.15,0.11],[0,0.07,0.11,0.3]],"what":["One stationary phantom vehicle is added to the future frames.","Two stationary phantom vehicles are added to the future frames.","Three stationary phantom vehicles are added to the future frames."]}]}</script>
+<!--@@/ROBUST_DATA@@-->
+
+        <noscript>
+          <div class="charts">
+<!--@@CHARTS@@-->
+<figure class="chart-card"><svg class="chart" viewBox="0 0 250 226" role="img" aria-labelledby="c0t c0d">
+<title id="c0t">Localization error: PDMS on navtest at Clean, 0.5 m, 1 m, 2 m</title>
+<desc id="c0d">GaussPilot: future + history Gaussians: 95.75, 95.72, 95.68, 95.46; Future BEV + history Gaussians: 93.25, 93.23, 93.21, 92.68; Only future Gaussians: 95.03, 95.02, 94.96, 94.31; Only future BEV: 92.65, 92.52, 91.87, 90.59</desc>
+<text class="c-title" x="26" y="18">Localization error</text>
+<line class="c-grid" x1="26" x2="196" y1="158.0" y2="158.0"/>
+<text class="c-y" x="19" y="161.5">88</text>
+<line class="c-grid" x1="26" x2="196" y1="130.1" y2="130.1"/>
+<text class="c-y" x="19" y="133.6">90</text>
+<line class="c-grid" x1="26" x2="196" y1="102.2" y2="102.2"/>
+<text class="c-y" x="19" y="105.7">92</text>
+<line class="c-grid" x1="26" x2="196" y1="74.3" y2="74.3"/>
+<text class="c-y" x="19" y="77.8">94</text>
+<line class="c-grid" x1="26" x2="196" y1="46.4" y2="46.4"/>
+<text class="c-y" x="19" y="49.9">96</text>
+<text class="c-x c-clean" x="26.0" y="191">Clean</text>
+<text class="c-x" x="82.7" y="191">0.5 m</text>
+<text class="c-x" x="139.3" y="191">1 m</text>
+<text class="c-x" x="196.0" y="191">2 m</text>
+<text class="c-xl" x="111.0" y="211">agents shifted</text>
+<g class="c-s c-bev-only"><polyline points="26.0,93.1 82.7,95.0 139.3,104.0 196.0,121.9"/><circle cx="26.0" cy="93.1" r="2.4"/><circle cx="82.7" cy="95.0" r="2.4"/><circle cx="139.3" cy="104.0" r="2.4"/><circle cx="196.0" cy="121.9" r="2.4"/></g>
+<g class="c-s c-gauss-only"><polyline points="26.0,59.9 82.7,60.1 139.3,60.9 196.0,70.0"/><circle cx="26.0" cy="59.9" r="2.4"/><circle cx="82.7" cy="60.1" r="2.4"/><circle cx="139.3" cy="60.9" r="2.4"/><circle cx="196.0" cy="70.0" r="2.4"/></g>
+<g class="c-s c-bev-hist"><polyline points="26.0,84.8 82.7,85.0 139.3,85.3 196.0,92.7"/><circle cx="26.0" cy="84.8" r="2.4"/><circle cx="82.7" cy="85.0" r="2.4"/><circle cx="139.3" cy="85.3" r="2.4"/><circle cx="196.0" cy="92.7" r="2.4"/></g>
+<g class="c-s c-full"><polyline points="26.0,49.9 82.7,50.3 139.3,50.8 196.0,53.9"/><circle cx="26.0" cy="49.9" r="3.4"/><circle cx="82.7" cy="50.3" r="3.4"/><circle cx="139.3" cy="50.8" r="3.4"/><circle cx="196.0" cy="53.9" r="3.4"/></g>
+<text class="c-end c-full" x="204" y="57.9">95.46</text>
+<text class="c-end c-gauss-only" x="204" y="74.0">94.31</text>
+<text class="c-end c-bev-hist" x="204" y="96.7">92.68</text>
+<text class="c-end c-bev-only" x="204" y="125.9">90.59</text>
+</svg></figure>
+<figure class="chart-card"><svg class="chart" viewBox="0 0 250 226" role="img" aria-labelledby="c1t c1d">
+<title id="c1t">Representation error: PDMS on navtest at Clean, 0.25 σ, 0.5 σ, 1 σ</title>
+<desc id="c1d">GaussPilot: future + history Gaussians: 95.75, 95.75, 95.75, 95.73; Future BEV + history Gaussians: 93.25, 93.20, 93.19, 92.98; Only future Gaussians: 95.03, 95.00, 94.97, 94.87; Only future BEV: 92.65, 92.60, 92.61, 92.61</desc>
+<text class="c-title" x="26" y="18">Representation error</text>
+<line class="c-grid" x1="26" x2="196" y1="158.0" y2="158.0"/>
+<text class="c-y" x="19" y="161.5">88</text>
+<line class="c-grid" x1="26" x2="196" y1="130.1" y2="130.1"/>
+<text class="c-y" x="19" y="133.6">90</text>
+<line class="c-grid" x1="26" x2="196" y1="102.2" y2="102.2"/>
+<text class="c-y" x="19" y="105.7">92</text>
+<line class="c-grid" x1="26" x2="196" y1="74.3" y2="74.3"/>
+<text class="c-y" x="19" y="77.8">94</text>
+<line class="c-grid" x1="26" x2="196" y1="46.4" y2="46.4"/>
+<text class="c-y" x="19" y="49.9">96</text>
+<text class="c-x c-clean" x="26.0" y="191">Clean</text>
+<text class="c-x" x="82.7" y="191">0.25 σ</text>
+<text class="c-x" x="139.3" y="191">0.5 σ</text>
+<text class="c-x" x="196.0" y="191">1 σ</text>
+<text class="c-xl" x="111.0" y="211">feature noise</text>
+<g class="c-s c-bev-only"><polyline points="26.0,93.1 82.7,93.8 139.3,93.7 196.0,93.7"/><circle cx="26.0" cy="93.1" r="2.4"/><circle cx="82.7" cy="93.8" r="2.4"/><circle cx="139.3" cy="93.7" r="2.4"/><circle cx="196.0" cy="93.7" r="2.4"/></g>
+<g class="c-s c-gauss-only"><polyline points="26.0,59.9 82.7,60.3 139.3,60.8 196.0,62.1"/><circle cx="26.0" cy="59.9" r="2.4"/><circle cx="82.7" cy="60.3" r="2.4"/><circle cx="139.3" cy="60.8" r="2.4"/><circle cx="196.0" cy="62.1" r="2.4"/></g>
+<g class="c-s c-bev-hist"><polyline points="26.0,84.8 82.7,85.5 139.3,85.6 196.0,88.5"/><circle cx="26.0" cy="84.8" r="2.4"/><circle cx="82.7" cy="85.5" r="2.4"/><circle cx="139.3" cy="85.6" r="2.4"/><circle cx="196.0" cy="88.5" r="2.4"/></g>
+<g class="c-s c-full"><polyline points="26.0,49.9 82.7,49.9 139.3,49.9 196.0,50.1"/><circle cx="26.0" cy="49.9" r="3.4"/><circle cx="82.7" cy="49.9" r="3.4"/><circle cx="139.3" cy="49.9" r="3.4"/><circle cx="196.0" cy="50.1" r="3.4"/></g>
+<text class="c-end c-full" x="204" y="54.1">95.73</text>
+<text class="c-end c-gauss-only" x="204" y="67.6">94.87</text>
+<text class="c-end c-bev-hist" x="204" y="92.5">92.98</text>
+<text class="c-end c-bev-only" x="204" y="106.0">92.61</text>
+</svg></figure>
+<figure class="chart-card"><svg class="chart" viewBox="0 0 250 226" role="img" aria-labelledby="c2t c2d">
+<title id="c2t">Missed detections: PDMS on navtest at Clean, 25%, 50%, 75%</title>
+<desc id="c2d">GaussPilot: future + history Gaussians: 95.75, 95.56, 95.37, 95.24; Future BEV + history Gaussians: 93.25, 92.88, 92.47, 92.13; Only future Gaussians: 95.03, 94.74, 94.43, 93.92; Only future BEV: 92.65, 91.11, 89.51, 87.78</desc>
+<text class="c-title" x="26" y="18">Missed detections</text>
+<line class="c-grid" x1="26" x2="196" y1="158.0" y2="158.0"/>
+<text class="c-y" x="19" y="161.5">88</text>
+<line class="c-grid" x1="26" x2="196" y1="130.1" y2="130.1"/>
+<text class="c-y" x="19" y="133.6">90</text>
+<line class="c-grid" x1="26" x2="196" y1="102.2" y2="102.2"/>
+<text class="c-y" x="19" y="105.7">92</text>
+<line class="c-grid" x1="26" x2="196" y1="74.3" y2="74.3"/>
+<text class="c-y" x="19" y="77.8">94</text>
+<line class="c-grid" x1="26" x2="196" y1="46.4" y2="46.4"/>
+<text class="c-y" x="19" y="49.9">96</text>
+<text class="c-x c-clean" x="26.0" y="191">Clean</text>
+<text class="c-x" x="82.7" y="191">25%</text>
+<text class="c-x" x="139.3" y="191">50%</text>
+<text class="c-x" x="196.0" y="191">75%</text>
+<text class="c-xl" x="111.0" y="211">agents removed</text>
+<g class="c-s c-bev-only"><polyline points="26.0,93.1 82.7,114.6 139.3,137.0 196.0,161.1"/><circle cx="26.0" cy="93.1" r="2.4"/><circle cx="82.7" cy="114.6" r="2.4"/><circle cx="139.3" cy="137.0" r="2.4"/><circle cx="196.0" cy="161.1" r="2.4"/></g>
+<g class="c-s c-gauss-only"><polyline points="26.0,59.9 82.7,64.0 139.3,68.3 196.0,75.4"/><circle cx="26.0" cy="59.9" r="2.4"/><circle cx="82.7" cy="64.0" r="2.4"/><circle cx="139.3" cy="68.3" r="2.4"/><circle cx="196.0" cy="75.4" r="2.4"/></g>
+<g class="c-s c-bev-hist"><polyline points="26.0,84.8 82.7,89.9 139.3,95.6 196.0,100.4"/><circle cx="26.0" cy="84.8" r="2.4"/><circle cx="82.7" cy="89.9" r="2.4"/><circle cx="139.3" cy="95.6" r="2.4"/><circle cx="196.0" cy="100.4" r="2.4"/></g>
+<g class="c-s c-full"><polyline points="26.0,49.9 82.7,52.5 139.3,55.2 196.0,57.0"/><circle cx="26.0" cy="49.9" r="3.4"/><circle cx="82.7" cy="52.5" r="3.4"/><circle cx="139.3" cy="55.2" r="3.4"/><circle cx="196.0" cy="57.0" r="3.4"/></g>
+<text class="c-end c-full" x="204" y="61.0">95.24</text>
+<text class="c-end c-gauss-only" x="204" y="79.4">93.92</text>
+<text class="c-end c-bev-hist" x="204" y="104.4">92.13</text>
+<text class="c-end c-bev-only" x="204" y="165.1">87.78</text>
+</svg></figure>
+<figure class="chart-card"><svg class="chart" viewBox="0 0 250 226" role="img" aria-labelledby="c3t c3d">
+<title id="c3t">False positives: PDMS on navtest at Clean, 1, 2, 3</title>
+<desc id="c3d">GaussPilot: future + history Gaussians: 95.75, 95.35, 95.05, 94.82; Future BEV + history Gaussians: 93.25, 91.84, 90.00, 88.32; Only future Gaussians: 95.03, 93.49, 91.70, 89.60; Only future BEV: 92.65, 91.10, 89.75, 88.68</desc>
+<text class="c-title" x="26" y="18">False positives</text>
+<line class="c-grid" x1="26" x2="196" y1="158.0" y2="158.0"/>
+<text class="c-y" x="19" y="161.5">88</text>
+<line class="c-grid" x1="26" x2="196" y1="130.1" y2="130.1"/>
+<text class="c-y" x="19" y="133.6">90</text>
+<line class="c-grid" x1="26" x2="196" y1="102.2" y2="102.2"/>
+<text class="c-y" x="19" y="105.7">92</text>
+<line class="c-grid" x1="26" x2="196" y1="74.3" y2="74.3"/>
+<text class="c-y" x="19" y="77.8">94</text>
+<line class="c-grid" x1="26" x2="196" y1="46.4" y2="46.4"/>
+<text class="c-y" x="19" y="49.9">96</text>
+<text class="c-x c-clean" x="26.0" y="191">Clean</text>
+<text class="c-x" x="82.7" y="191">1</text>
+<text class="c-x" x="139.3" y="191">2</text>
+<text class="c-x" x="196.0" y="191">3</text>
+<text class="c-xl" x="111.0" y="211">phantom vehicles</text>
+<g class="c-s c-bev-only"><polyline points="26.0,93.1 82.7,114.8 139.3,133.6 196.0,148.5"/><circle cx="26.0" cy="93.1" r="2.4"/><circle cx="82.7" cy="114.8" r="2.4"/><circle cx="139.3" cy="133.6" r="2.4"/><circle cx="196.0" cy="148.5" r="2.4"/></g>
+<g class="c-s c-gauss-only"><polyline points="26.0,59.9 82.7,81.4 139.3,106.4 196.0,135.7"/><circle cx="26.0" cy="59.9" r="2.4"/><circle cx="82.7" cy="81.4" r="2.4"/><circle cx="139.3" cy="106.4" r="2.4"/><circle cx="196.0" cy="135.7" r="2.4"/></g>
+<g class="c-s c-bev-hist"><polyline points="26.0,84.8 82.7,104.4 139.3,130.1 196.0,153.6"/><circle cx="26.0" cy="84.8" r="2.4"/><circle cx="82.7" cy="104.4" r="2.4"/><circle cx="139.3" cy="130.1" r="2.4"/><circle cx="196.0" cy="153.6" r="2.4"/></g>
+<g class="c-s c-full"><polyline points="26.0,49.9 82.7,55.4 139.3,59.6 196.0,62.8"/><circle cx="26.0" cy="49.9" r="3.4"/><circle cx="82.7" cy="55.4" r="3.4"/><circle cx="139.3" cy="59.6" r="3.4"/><circle cx="196.0" cy="62.8" r="3.4"/></g>
+<text class="c-end c-full" x="204" y="66.8">94.82</text>
+<text class="c-end c-gauss-only" x="204" y="139.7">89.60</text>
+<text class="c-end c-bev-only" x="204" y="153.2">88.68</text>
+<text class="c-end c-bev-hist" x="204" y="166.7">88.32</text>
+</svg></figure>
+<!--@@/CHARTS@@-->
+          </div>
+          <ul class="legend" aria-label="Scorers">
+            <li class="lg-full"><svg viewBox="0 0 34 10" width="34" height="10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5"/></svg>GaussPilot: future + history Gaussians</li>
+            <li class="lg-bev-hist"><svg viewBox="0 0 34 10" width="34" height="10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5"/></svg>Future BEV + history Gaussians</li>
+            <li class="lg-gauss-only"><svg viewBox="0 0 34 10" width="34" height="10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5"/></svg>Only future Gaussians</li>
+            <li class="lg-bev-only"><svg viewBox="0 0 34 10" width="34" height="10" aria-hidden="true"><line x1="1" y1="5" x2="33" y2="5"/></svg>Only future BEV</li>
+          </ul>
+        </noscript>
+
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section" id="results">
+      <div class="container">
+        <div class="head head-wide reveal">
+          <p class="kicker">Results</p>
+          <h2>Top-ranking, open loop and closed loop.</h2>
+        </div>
+
+        <div class="tabs reveal" role="tablist" aria-label="Result tables">
+          <button type="button" role="tab" id="tab-v1" aria-controls="panel-v1" aria-selected="true">NAVSIM v1</button>
+          <button type="button" role="tab" id="tab-v2" aria-controls="panel-v2" aria-selected="false">NAVSIM v2</button>
+          <button type="button" role="tab" id="tab-navsafe" aria-controls="panel-navsafe" aria-selected="false">NavSafe-&infin;</button>
+          <button type="button" role="tab" id="tab-ablation" aria-controls="panel-ablation" aria-selected="false">Ablation</button>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-v1" aria-labelledby="tab-v1">
+          <div class="table-scroll" tabindex="0">
+<!--@@TABLE_V1@@-->
+<table class="results">
+<caption>C: camera; L: LiDAR.</caption>
+<thead>
+<tr><th scope="col">Method</th><th scope="col">Input</th><th scope="col">NC</th><th scope="col">DAC</th><th scope="col">TTC</th><th scope="col">Comf.</th><th scope="col">EP</th><th scope="col" class="key">PDMS</th></tr></thead><tbody>
+<tr class="group"><th colspan="8" scope="colgroup">IL-based Methods</th></tr>
+<tr><th scope="row">UniAD <span class="venue">CVPR’23</span></th><td>C</td><td>97.8</td><td>91.9</td><td>92.9</td><td>100</td><td>78.8</td><td class="key">83.4</td></tr>
+<tr><th scope="row">TransFuser <span class="venue">TPAMI’23</span></th><td>C+L</td><td>97.7</td><td>92.8</td><td>92.8</td><td>100</td><td>79.2</td><td class="key">84.0</td></tr>
+<tr><th scope="row">LTF <span class="venue">NeurIPS’24</span></th><td>C</td><td>97.4</td><td>92.8</td><td>92.4</td><td>100</td><td>79.0</td><td class="key">83.8</td></tr>
+<tr><th scope="row">Hydra-MDP <span class="venue">CVPRW’24</span></th><td>C+L</td><td>98.3</td><td>96.0</td><td>94.6</td><td>100</td><td>78.7</td><td class="key">86.5</td></tr>
+<tr><th scope="row">DiffusionDrive <span class="venue">CVPR’25</span></th><td>C+L</td><td>98.2</td><td>96.2</td><td>94.7</td><td>100</td><td>82.2</td><td class="key">88.1</td></tr>
+<tr><th scope="row">GoalFlow <span class="venue">CVPR’25</span></th><td>C+L</td><td>98.4</td><td>98.3</td><td>94.6</td><td>100</td><td>85.0</td><td class="key">90.3</td></tr>
+<tr><th scope="row">SparseDriveV2 <span class="venue">ECCV’26</span></th><td>C</td><td>98.5</td><td>98.4</td><td>95.0</td><td>99.9</td><td>88.6</td><td class="key">92.0</td></tr>
+<tr><th scope="row">FlowR2A <span class="venue">NeurIPS’26</span></th><td>C+L</td><td>98.8</td><td>98.0</td><td>96.0</td><td>100</td><td>90.1</td><td class="key">92.8</td></tr>
+<tr><th scope="row">DrivoR <span class="venue">CVPR’26</span></th><td>C</td><td>98.9</td><td>98.3</td><td>96.2</td><td>100</td><td>89.1</td><td class="key">93.1</td></tr>
+<tr><th scope="row">ChainFlow-VLA <span class="venue">NeurIPS’26</span></th><td>C</td><td>98.8</td><td>98.6</td><td>96.1</td><td>100</td><td>90.8</td><td class="key">93.6</td></tr>
+<tr><th scope="row">DriveSuprim <span class="venue">AAAI’26</span></th><td>C</td><td>98.6</td><td>98.6</td><td>95.5</td><td>100</td><td>91.3</td><td class="key">93.5</td></tr>
+<tr><th scope="row">RAP-DINO <span class="venue">ICLR’26</span></th><td>C</td><td>99.1</td><td>98.9</td><td>96.7</td><td>100</td><td>90.3</td><td class="key">93.8</td></tr>
+<tr><th scope="row">GaussianFusion <span class="venue">NeurIPS’25</span></th><td>C+L</td><td>98.7</td><td>98.1</td><td>95.7</td><td class="na">–</td><td>88.2</td><td class="key">92.0</td></tr>
+<tr class="group"><th colspan="8" scope="colgroup">RLFT-based Methods</th></tr>
+<tr><th scope="row">DiffusionDriveV2 <span class="venue">arXiv’25</span></th><td>C+L</td><td>98.3</td><td>97.9</td><td>94.8</td><td>99.9</td><td>87.5</td><td class="key">91.2</td></tr>
+<tr class="group"><th colspan="8" scope="colgroup">World-Model-based Methods</th></tr>
+<tr><th scope="row">WoTE <span class="venue">ICCV’25</span></th><td>C+L</td><td>98.5</td><td>96.8</td><td>94.9</td><td>99.9</td><td>81.9</td><td class="key">88.3</td></tr>
+<tr><th scope="row">DriveVLA-W0 <span class="venue">ICLR’26</span></th><td>C</td><td>99.3</td><td>97.4</td><td>97.0</td><td>99.9</td><td>88.3</td><td class="key">93.0</td></tr>
+<tr><th scope="row">DriveDreamer-Policy <span class="venue">NeurIPS’26</span></th><td>C</td><td>98.4</td><td>97.1</td><td>95.1</td><td>100</td><td>83.5</td><td class="key">89.2</td></tr>
+<tr><th scope="row">World4Drive <span class="venue">ICCV’25</span></th><td>C</td><td>97.4</td><td>94.3</td><td>92.8</td><td>100</td><td>79.9</td><td class="key">85.1</td></tr>
+<tr><th scope="row">RFWorld <span class="venue">NeurIPS’26</span></th><td>C+L</td><td>99.0</td><td>97.8</td><td>96.0</td><td>100</td><td>84.6</td><td class="key">90.5</td></tr>
+<tr><th scope="row">SeerDrive <span class="venue">NeurIPS’25</span></th><td>C+L</td><td>98.8</td><td>98.6</td><td>95.8</td><td>100</td><td>84.2</td><td class="key">90.7</td></tr>
+<tr><th scope="row">OWMDrive <span class="venue">IROS’26</span></th><td>C+L</td><td>98.2</td><td>97.6</td><td>94.6</td><td>99.8</td><td>87.3</td><td class="key">90.8</td></tr>
+<tr><th scope="row">GeoWorldAD <span class="venue">CoRL’26</span></th><td>C</td><td>99.0</td><td>97.8</td><td>95.8</td><td>99.9</td><td>85.9</td><td class="key">91.0</td></tr>
+<tr><th scope="row">DriveFuture <span class="venue">NeurIPS’26</span></th><td>C</td><td>98.8</td><td>99.1</td><td>95.4</td><td>100</td><td>84.2</td><td class="key">90.7</td></tr>
+<tr><th scope="row">CoWorld-VLA <span class="venue">NeurIPS’26</span></th><td>C</td><td>99.1</td><td>97.0</td><td>96.5</td><td>100</td><td>84.0</td><td class="key">90.0</td></tr>
+<tr class="ours"><th scope="row"><strong>GaussPilot</strong></th><td>C+L</td><td>97.9</td><td>98.8</td><td>94.4</td><td>100</td><td>93.4</td><td class="key best">93.9</td></tr>
+</tbody></table>
+<!--@@/TABLE_V1@@-->
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-v2" aria-labelledby="tab-v2">
+          <div class="table-scroll" tabindex="0">
+<!--@@TABLE_V2@@-->
+<table class="results">
+<caption>C: camera; L: LiDAR.</caption>
+<thead>
+<tr><th scope="col">Method</th><th scope="col">Input</th><th scope="col">NC</th><th scope="col">DAC</th><th scope="col">DDC</th><th scope="col">TLC</th><th scope="col">EP</th><th scope="col">TTC</th><th scope="col">LK</th><th scope="col">HC</th><th scope="col">EC</th><th scope="col" class="key">EPDMS</th></tr></thead><tbody>
+<tr class="group"><th colspan="12" scope="colgroup">IL-based Methods</th></tr>
+<tr><th scope="row">LTF <span class="venue">NeurIPS’24</span></th><td>C</td><td>97.6</td><td>91.9</td><td>99.2</td><td>99.8</td><td>87.6</td><td>97.2</td><td>96.6</td><td>98.3</td><td>86.3</td><td class="key">83.6</td></tr>
+<tr><th scope="row">DiffusionDrive <span class="venue">CVPR’25</span></th><td>C+L</td><td>98.2</td><td>95.9</td><td>99.4</td><td>99.8</td><td>87.5</td><td>97.3</td><td>96.8</td><td>98.3</td><td>87.7</td><td class="key">84.5<sup>b</sup></td></tr>
+<tr><th scope="row">SparseDriveV2 <span class="venue">ECCV’26</span></th><td>C</td><td>98.1</td><td>98.1</td><td>99.6</td><td>99.8</td><td>91.1</td><td>97.3</td><td>96.9</td><td>98.2</td><td>78.4</td><td class="key">90.1</td></tr>
+<tr><th scope="row">FlowR2A <span class="venue">NeurIPS’26</span></th><td>C+L</td><td>98.9</td><td>98.1</td><td>99.1</td><td>99.7</td><td>91.5</td><td>98.5</td><td>95.0</td><td>98.3</td><td>65.2</td><td class="key">88.9</td></tr>
+<tr class="group"><th colspan="12" scope="colgroup">RLFT-based Methods</th></tr>
+<tr><th scope="row">DiffusionDriveV2 <span class="venue">arXiv’25</span></th><td>C+L</td><td>97.7</td><td>96.6</td><td>99.2</td><td>99.8</td><td>88.9</td><td>97.2</td><td>96.0</td><td>97.8</td><td>91.0</td><td class="key">87.5</td></tr>
+<tr class="group"><th colspan="12" scope="colgroup">World-Model-based Methods</th></tr>
+<tr><th scope="row">WoTE <span class="venue">ICCV’25</span></th><td>C+L</td><td>98.5</td><td>96.8</td><td>98.8</td><td>99.8</td><td>86.1</td><td>97.9</td><td>95.5</td><td>98.3</td><td>82.9</td><td class="key">87.7<sup>b</sup></td></tr>
+<tr><th scope="row">DriveDreamer-Policy <span class="venue">NeurIPS’26</span></th><td>C</td><td>98.4</td><td>97.1</td><td>99.5</td><td>99.9</td><td>87.9</td><td>97.7</td><td>97.6</td><td>98.3</td><td>79.4</td><td class="key">88.7</td></tr>
+<tr><th scope="row">GeoWorldAD <span class="venue">CoRL’26</span></th><td>C</td><td>99.0</td><td>97.8</td><td>99.6</td><td>99.7</td><td>89.1</td><td>98.6</td><td>97.6</td><td>98.0</td><td>82.2</td><td class="key">90.4</td></tr>
+<tr><th scope="row">DriveFuture <span class="venue">NeurIPS’26</span></th><td>C</td><td>98.8</td><td>99.1</td><td>99.6</td><td>99.9</td><td>86.6</td><td>98.4</td><td>96.4</td><td>98.3</td><td>74.8</td><td class="key">89.9</td></tr>
+<tr><th scope="row">CoWorld-VLA <span class="venue">NeurIPS’26</span></th><td>C</td><td>99.1</td><td>97.0</td><td>99.6</td><td>99.9</td><td>87.8</td><td>98.5</td><td>97.7</td><td>98.2</td><td>86.2</td><td class="key">90.0</td></tr>
+<tr class="ours"><th scope="row"><strong>GaussPilot</strong></th><td>C+L</td><td>98.1</td><td>98.5</td><td>99.7</td><td>99.8</td><td>92.7</td><td>97.7</td><td>97.3</td><td>98.4</td><td>80.6</td><td class="key best">91.3</td></tr>
+</tbody></table>
+<!--@@/TABLE_V2@@-->
+          </div>
+          <p class="table-notes">
+            EPDMS scores are computed using the corrected official implementation.
+            <sup>b</sup>&thinsp;Reported in CoWorld-VLA.
+          </p>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-navsafe" aria-labelledby="tab-navsafe">
+          <div class="table-scroll" tabindex="0">
+<!--@@TABLE_NAVSAFE@@-->
+<table class="results">
+<caption>Mean ± std over three seeds. Green: best learned policy.</caption>
+<thead><tr class="span"><th></th><th></th><th colspan="4" scope="colgroup">Closed-loop metrics</th><th colspan="4" scope="colgroup">Closed-loop ability scores</th></tr>
+<tr><th scope="col">Method</th><th scope="col">Input</th><th scope="col" class="key">DS</th><th scope="col" class="key">SR</th><th scope="col">DE</th><th scope="col">Comf.</th><th scope="col">TC</th><th scope="col">VRUC</th><th scope="col">TV</th><th scope="col">TI</th></tr></thead><tbody>
+<tr class="group"><th colspan="10" scope="colgroup">Human Driver Reference</th></tr>
+<tr><th scope="row">Human Driver</th><td>–</td><td>100.00<span class="pm">±0.00</span></td><td>100.00<span class="pm">±0.00</span></td><td>316.52<span class="pm">±0.42</span></td><td>75.15<span class="pm">±1.89</span></td><td>100.00<span class="pm">±0.00</span></td><td>100.00<span class="pm">±0.00</span></td><td>100.00<span class="pm">±0.00</span></td><td>100.00<span class="pm">±0.00</span></td></tr>
+<tr class="group"><th colspan="10" scope="colgroup">IL-based Methods</th></tr>
+<tr><th scope="row">LTF <span class="venue">NeurIPS’24</span></th><td>C</td><td>53.04<span class="pm">±1.92</span></td><td>27.74<span class="pm">±1.76</span></td><td>163.71<span class="pm">±0.11</span></td><td class="best">97.81<span class="pm">±0.15</span></td><td>31.67<span class="pm">±0.58</span></td><td>25.00<span class="pm">±7.50</span></td><td>28.48<span class="pm">±1.89</span></td><td>15.56<span class="pm">±1.92</span></td></tr>
+<tr><th scope="row">DiffusionDrive <span class="venue">CVPR’25</span></th><td>C+L</td><td>44.77<span class="pm">±0.75</span></td><td>20.95<span class="pm">±0.55</span></td><td>165.08<span class="pm">±1.84</span></td><td>97.68<span class="pm">±0.56</span></td><td>21.33<span class="pm">±1.15</span></td><td>11.67<span class="pm">±1.44</span></td><td>23.64<span class="pm">±0.00</span></td><td>22.22<span class="pm">±1.92</span></td></tr>
+<tr><th scope="row">DrivoR <span class="venue">CVPR’26</span></th><td>C</td><td>64.74<span class="pm">±1.60</span></td><td>50.71<span class="pm">±0.71</span></td><td>188.02<span class="pm">±1.07</span></td><td>87.92<span class="pm">±1.25</span></td><td>58.67<span class="pm">±2.52</span></td><td>31.67<span class="pm">±5.77</span></td><td>52.42<span class="pm">±2.62</span></td><td>43.33<span class="pm">±0.00</span></td></tr>
+<tr><th scope="row">RAP <span class="venue">ICLR’26</span></th><td>C</td><td>47.70<span class="pm">±0.66</span></td><td>27.26<span class="pm">±0.41</span></td><td>220.78<span class="pm">±3.77</span></td><td>48.38<span class="pm">±0.60</span></td><td>32.33<span class="pm">±1.15</span></td><td>14.17<span class="pm">±6.29</span></td><td>28.79<span class="pm">±0.52</span></td><td>22.22<span class="pm">±3.85</span></td></tr>
+<tr><th scope="row">SparseDriveV2 <span class="venue">ECCV’26</span></th><td>C</td><td>65.26<span class="pm">±1.72</span></td><td>48.81<span class="pm">±3.04</span></td><td>167.99<span class="pm">±1.01</span></td><td>93.41<span class="pm">±0.43</span></td><td>54.00<span class="pm">±0.00</span></td><td>43.33<span class="pm">±8.04</span></td><td>48.18<span class="pm">±4.17</span></td><td>41.11<span class="pm">±3.85</span></td></tr>
+<tr><th scope="row">GTRS-Dense–V2-99 <span class="venue">arXiv’25</span></th><td>C</td><td>64.27<span class="pm">±0.76</span></td><td>49.52<span class="pm">±1.15</span></td><td>163.88<span class="pm">±0.87</span></td><td>95.90<span class="pm">±0.63</span></td><td>52.00<span class="pm">±1.73</span></td><td>40.00<span class="pm">±2.50</span></td><td>54.24<span class="pm">±0.52</span></td><td>36.67<span class="pm">±0.00</span></td></tr>
+<tr><th scope="row">ReCogDrive–2B–IL <span class="venue">ICLR’26</span></th><td>C</td><td>48.98<span class="pm">±0.95</span></td><td>28.21<span class="pm">±1.43</span></td><td>166.94<span class="pm">±3.15</span></td><td>97.58<span class="pm">±0.11</span></td><td>30.00<span class="pm">±1.00</span></td><td>16.67<span class="pm">±3.82</span></td><td>31.21<span class="pm">±0.52</span></td><td>26.67<span class="pm">±3.33</span></td></tr>
+<tr><th scope="row">MTDrive–SFT <span class="venue">arXiv’26</span></th><td>C</td><td>48.78<span class="pm">±0.88</span></td><td>31.79<span class="pm">±1.43</span></td><td>173.77<span class="pm">±0.76</span></td><td>94.51<span class="pm">±1.25</span></td><td>30.33<span class="pm">±1.15</span></td><td>15.00<span class="pm">±6.61</span></td><td>35.76<span class="pm">±1.39</span></td><td>44.44<span class="pm">±1.92</span></td></tr>
+<tr class="group"><th colspan="10" scope="colgroup">RLFT-based Methods</th></tr>
+<tr><th scope="row">ReCogDrive–2B–RL <span class="venue">ICLR’26</span></th><td>C</td><td>53.64<span class="pm">±1.42</span></td><td>30.95<span class="pm">±2.06</span></td><td>173.96<span class="pm">±1.90</span></td><td>85.10<span class="pm">±0.49</span></td><td>35.33<span class="pm">±2.31</span></td><td>18.33<span class="pm">±6.29</span></td><td>32.42<span class="pm">±1.39</span></td><td>27.78<span class="pm">±5.09</span></td></tr>
+<tr><th scope="row">MTDrive–mtGRPO <span class="venue">arXiv’26</span></th><td>C</td><td>55.86<span class="pm">±0.50</span></td><td>40.60<span class="pm">±0.90</span></td><td class="best">277.62<span class="pm">±3.17</span></td><td>93.94<span class="pm">±0.41</span></td><td>40.33<span class="pm">±2.89</span></td><td>16.67<span class="pm">±1.44</span></td><td>46.36<span class="pm">±0.91</span></td><td>52.22<span class="pm">±3.85</span></td></tr>
+<tr><th scope="row">AutoVLA <span class="venue">NeurIPS’25</span></th><td>C</td><td>51.05<span class="pm">±0.80</span></td><td>29.52<span class="pm">±2.43</span></td><td>186.02<span class="pm">±0.58</span></td><td>65.37<span class="pm">±0.47</span></td><td>33.00<span class="pm">±2.65</span></td><td>15.00<span class="pm">±4.33</span></td><td>29.70<span class="pm">±2.92</span></td><td>36.67<span class="pm">±8.82</span></td></tr>
+<tr class="group"><th colspan="10" scope="colgroup">World-Model-based Methods</th></tr>
+<tr><th scope="row">SimWAM <span class="venue">arXiv’26</span></th><td>C</td><td>57.53<span class="pm">±2.72</span></td><td>37.50<span class="pm">±1.56</span></td><td>160.54<span class="pm">±1.64</span></td><td>97.19<span class="pm">±0.27</span></td><td>41.33<span class="pm">±0.58</span></td><td>26.67<span class="pm">±7.22</span></td><td>40.61<span class="pm">±0.52</span></td><td>27.78<span class="pm">±5.09</span></td></tr>
+<tr class="ours"><th scope="row"><strong>GaussPilot</strong></th><td>C+L</td><td class="best">71.92<span class="pm">±1.18</span></td><td class="best">57.71<span class="pm">±1.79</span></td><td>203.90<span class="pm">±5.25</span></td><td>93.53<span class="pm">±1.15</span></td><td class="best">59.19<span class="pm">±3.17</span></td><td class="best">50.83<span class="pm">±2.89</span></td><td class="best">60.00<span class="pm">±2.73</span></td><td class="best">53.33<span class="pm">±6.67</span></td></tr>
+</tbody></table>
+<!--@@/TABLE_NAVSAFE@@-->
+          </div>
+          <p class="table-notes">
+            DS: driving score; SR: success rate; DE: driving efficiency;
+            Comf.: comfort; TC, VRUC, TV, TI: category-level ability scores.
+          </p>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-ablation" aria-labelledby="tab-ablation">
+          <div class="table-scroll" tabindex="0">
+            <table class="results ablation">
+              <caption>NAVSIM v1 <code>navtest</code>. &Delta;: PDMS difference to the full model.</caption>
+              <thead>
+                <tr><th scope="col">Setting</th><th scope="col">GSF</th><th scope="col">PTG</th><th scope="col">LSP</th><th scope="col" class="key">PDMS</th><th scope="col">&Delta;</th></tr>
+              </thead>
+              <tbody>
+                <tr class="ours"><th scope="row"><strong>Full model</strong></th><td class="yes">&check;</td><td class="yes">&check;</td><td class="yes">&check;</td><td class="key best">93.9</td><td class="na">&ndash;</td></tr>
+                <tr><th scope="row">w/o Gaussian futures</th><td class="no">&times;</td><td class="yes">&check;</td><td class="yes">&check;</td><td class="key">92.3</td><td>&minus;1.6</td></tr>
+                <tr><th scope="row">w/o prediction-guided training</th><td class="yes">&check;</td><td class="yes">&check;</td><td class="no">&times;</td><td class="key">87.0</td><td>&minus;6.9</td></tr>
+                <tr><th scope="row">Imitation planner<sup>a</sup></th><td class="yes">&check;</td><td class="no">&times;</td><td class="yes">&check;</td><td class="key">91.1</td><td>&minus;2.8</td></tr>
+                <tr><th scope="row">GaussianFusion proposals<sup>b</sup></th><td class="yes">&check;</td><td class="no">&times;</td><td class="yes">&check;</td><td class="key">91.0</td><td>&minus;2.9</td></tr>
+                <tr><th scope="row">LSP-optimized planner<sup>c</sup></th><td class="yes">&check;</td><td class="no">&times;</td><td class="yes">&check;</td><td class="key">90.9</td><td>&minus;3.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-notes">
+            <sup>a</sup>&thinsp;An imitation-only PTG plus 63 perturbations.
+            <sup>b</sup>&thinsp;The original 64 proposals of GaussianFusion.
+            <sup>c</sup>&thinsp;Zero-initialized trajectories refined by gradient ascent on the LSP score.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section class="section" id="bibtex">
+      <div class="container">
+        <div class="head reveal">
+          <p class="kicker">Citation</p>
+          <h2>BibTeX</h2>
+        </div>
+        <div class="bibtex reveal">
+          <button type="button" class="copy" data-copy="bibtex-code">Copy</button>
+<pre><code id="bibtex-code">@article{song2026gausspilot,
+  title   = {GaussPilot: Querying Gaussian Futures for End-to-End Autonomous Driving},
+  author  = {Song, Rui and Zhou, Yuhan and Cai, Tianhui and Chen, Yuxiao and Igl, Maximilian and
+             Wilfert, George and Zhang, Yun and Ding, Wenhao and Ivanovic, Boris and Pavone, Marco and Ma, Jiaqi},
+  journal = {arXiv preprint arXiv:2612.05215},
+  year    = {2026}
+}</code></pre>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">&copy; 2026 The GaussPilot authors</div>
+    <div class="container footer-inner">
+      <span class="wordmark"><span class="accent">Gauss</span>Pilot</span>
+      <span><a href="https://arxiv.org/abs/2612.05215">arXiv:2612.05215</a></span>
+      <span>&copy; 2026 The GaussPilot authors</span>
+    </div>
   </footer>
 </body>
 </html>
